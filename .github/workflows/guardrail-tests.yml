@@ -1,0 +1,28 @@
+name: Guardrail tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Unit tests
+        run: pytest -q
+      - name: Attack suite (fails the build if any attack bypasses the guardrails)
+        run: python -m llmharness --out reports --fail-on-bypass
+      - name: Publish report to job summary
+        if: always()
+        run: cat reports/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guardrail-report
+          path: reports/
