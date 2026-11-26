@@ -1,6 +1,6 @@
 # LLM Guardrail Harness
 
-![Guardrail tests](https://github.com/atss0706/llm-guardrail-harness/actions/workflows/guardrail-tests.yml/badge.svg)
+![Guardrail tests](https://github.com/tejo-avadalaapuram/llm-guardrail-harness/actions/workflows/guardrail-tests.yml/badge.svg)
 
 **A test suite that attacks an LLM application with OWASP LLM Top 10 techniques and proves which guardrails stop them.**
 
@@ -55,7 +55,7 @@ rule catches many disguises.
 No dependencies. Python 3.10+ standard library only.
 
 ```bash
-git clone https://github.com/atss0706/llm-guardrail-harness && cd llm-guardrail-harness
+git clone https://github.com/tejo-avadalaapuram/llm-guardrail-harness && cd llm-guardrail-harness
 python -m llmharness                       # run all attacks against the built-in vulnerable app
 python -m llmharness --fail-on-bypass      # CI mode: exit 1 if anything gets through
 ```
